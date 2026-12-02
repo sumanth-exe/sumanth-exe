@@ -1,12 +1,135 @@
-<html>
-  <Head>
-    <Title>
-      First Portfolio Build.
-    </Title>
-  </Head>
-  <body bgcolor="green">
-    <font size=30>
-         Hello. My name is  sumanth and this is my portfolio.
-    </font>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Timer</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+    .timer-container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+    }
+    .display {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .inputs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    input {
+      width: 70px;
+      padding: 8px;
+      font-size: 1rem;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .controls button {
+      padding: 10px 18px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 0 4px;
+      font-weight: 600;
+    }
+    #startBtn { background-color: #28a745; color: white; }
+    #pauseBtn { background-color: #ffc107; color: #333; }
+    #resetBtn { background-color: #dc3545; color: white; }
+    button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <div class="timer-container">
+    <h2>Countdown Timer</h2>
+    
+    <div class="inputs">
+      <input type="number" id="minInput" placeholder="Min" min="0" value="5">
+      <input type="number" id="secInput" placeholder="Sec" min="0" max="59" value="0">
+    </div>
+
+    <div class="display" id="display">05:00</div>
+
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    let totalSeconds = 300;
+    let timerInterval = null;
+
+    const display = document.getElementById('display');
+    const minInput = document.getElementById('minInput');
+    const secInput = document.getElementById('secInput');
+
+    function updateDisplay() {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function setTimerFromInputs() {
+      const mins = parseInt(minInput.value) || 0;
+      const secs = parseInt(secInput.value) || 0;
+      totalSeconds = (mins * 60) + secs;
+      updateDisplay();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      if (timerInterval) return; // Prevent multiple intervals
+      if (totalSeconds <= 0) setTimerFromInputs();
+
+      timerInterval = setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert("Time's up!");
+        }
+      }, 1000);
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      setTimerFromInputs();
+    });
+
+    // Update display immediately when inputs change
+    minInput.addEventListener('change', setTimerFromInputs);
+    secInput.addEventListener('change', setTimerFromInputs);
+  </script>
+
+</body>
 </html>
+
