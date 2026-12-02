@@ -3,211 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name | Portfolio</title>
+  <title>Sumanth Sidibomma | Portfolio</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-      line-height: 1.6;
-    }
+    body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #cbd5e1; line-height: 1.6; }
     a { color: #38bdf8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Nav */
-    nav {
-      position: sticky; top: 0;
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid #1e293b;
-      padding: 16px 8%;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 10;
-    }
-    nav .logo { font-weight: 700; font-size: 1.2rem; color: #f8fafc; }
-    nav ul { list-style: none; display: flex; gap: 24px; }
-    nav ul a { color: #cbd5e1; font-size: 0.95rem; }
-
-    /* Sections */
-    section { padding: 80px 8%; max-width: 1100px; margin: 0 auto; }
-    h2 {
-      font-size: 1.8rem; margin-bottom: 24px; color: #f8fafc;
-    }
-    h2::after {
-      content: ""; display: block; width: 50px; height: 3px;
-      background: #38bdf8; margin-top: 8px;
-    }
-
-    /* Hero */
-    .hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
-    .hero p.hi { color: #38bdf8; font-size: 1.1rem; }
-    .hero h1 { font-size: 3.2rem; color: #f8fafc; line-height: 1.2; }
-    .hero h3 { font-size: 1.6rem; color: #94a3b8; font-weight: 500; margin: 8px 0 20px; }
-    .hero p.intro { max-width: 600px; color: #cbd5e1; }
-    .btn {
-      display: inline-block; margin-top: 28px; margin-right: 12px;
-      padding: 12px 26px; border-radius: 6px; font-weight: 600;
-      border: 2px solid #38bdf8;
-    }
-    .btn.primary { background: #38bdf8; color: #0f172a; }
-    .btn:hover { text-decoration: none; opacity: 0.85; }
-
-    /* About */
-    .about p { color: #cbd5e1; margin-bottom: 14px; max-width: 750px; }
-
-    /* Skills */
-    .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
-    .skills li {
-      background: #1e293b; border: 1px solid #334155;
-      padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;
-    }
-
-    /* Projects */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .card {
-      background: #1e293b; border: 1px solid #334155;
-      border-radius: 10px; padding: 24px;
-    }
+    nav { position: sticky; top: 0; background: #0f172aee; border-bottom: 1px solid #1e293b; padding: 16px 8%; display: flex; justify-content: space-between; }
+    nav b { color: #f8fafc; }
+    nav a { margin-left: 20px; color: #cbd5e1; }
+    section { padding: 70px 8%; max-width: 1000px; margin: auto; }
+    h1 { font-size: 3rem; color: #f8fafc; }
+    h2 { font-size: 1.7rem; color: #f8fafc; margin-bottom: 20px; border-left: 4px solid #38bdf8; padding-left: 12px; }
+    h3 { color: #f8fafc; }
+    .hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+    .hero h4 { font-size: 1.4rem; color: #94a3b8; font-weight: 500; margin: 6px 0 16px; }
+    .btn { display: inline-block; margin: 24px 10px 0 0; padding: 10px 24px; border: 2px solid #38bdf8; border-radius: 6px; font-weight: 600; }
+    .btn.fill { background: #38bdf8; color: #0f172a; }
+    .tags span { display: inline-block; background: #1e293b; border: 1px solid #334155; padding: 6px 14px; border-radius: 20px; margin: 0 8px 10px 0; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 22px; }
     .card:hover { border-color: #38bdf8; }
-    .card h3 { color: #f8fafc; margin-bottom: 10px; }
-    .card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
-    .card .tech { font-size: 0.8rem; color: #94a3b8; margin-bottom: 14px; }
-
-    /* Experience */
-    .job { border-left: 2px solid #334155; padding-left: 20px; margin-bottom: 30px; }
-    .job h3 { color: #f8fafc; }
-    .job .meta { color: #38bdf8; font-size: 0.9rem; margin-bottom: 8px; }
-    .job ul { padding-left: 18px; color: #cbd5e1; }
-
-    /* Contact */
-    .contact { text-align: center; }
-    .contact h2::after { margin: 8px auto 0; }
-    .contact p { color: #cbd5e1; max-width: 550px; margin: 0 auto 10px; }
-
-    footer {
-      text-align: center; padding: 24px; color: #64748b;
-      font-size: 0.85rem; border-top: 1px solid #1e293b;
-    }
-
-    @media (max-width: 700px) {
-      nav ul { gap: 14px; }
-      nav ul a { font-size: 0.85rem; }
-      .hero h1 { font-size: 2.3rem; }
-      .hero h3 { font-size: 1.2rem; }
-    }
+    .card p { margin: 8px 0; font-size: 0.95rem; }
+    .tech { font-size: 0.8rem; color: #94a3b8; }
+    .edu { margin-bottom: 16px; }
+    .edu small { color: #38bdf8; }
+    footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; border-top: 1px solid #1e293b; }
+    @media (max-width: 600px) { h1 { font-size: 2.2rem; } nav a { margin-left: 12px; font-size: 0.85rem; } }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="logo">YN.</div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <b>Sumanth.</b>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
   </nav>
 
   <section class="hero">
-    <p class="hi">Hi, my name is</p>
-    <h1>Your Name</h1>
-    <h3>I build software and machine learning systems.</h3>
-    <p class="intro">
-      I'm a computer science student focused on AI/ML and backend development.
-      I like turning ideas into working products.
-    </p>
+    <p style="color:#38bdf8">Hi, I'm</p>
+    <h1>Sumanth Sidibomma</h1>
+    <h4>CS Student · AI/ML · Backend Development</h4>
+    <p style="max-width:600px">Third-year Computer Science student at VIT, passionate about AI, Machine Learning, and Data Analytics. I build ML systems and backend applications.</p>
     <div>
-      <a class="btn primary" href="#projects">View Projects</a>
-      <a class="btn" href="resume.pdf">Resume</a>
+      <a class="btn fill" href="#projects">View Projects</a>
+      <a class="btn" href="https://github.com/sumanth-exe">GitHub</a>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <h2>About Me</h2>
-    <p>
-      Write 2 to 3 sentences about who you are, what you study, and what kind of
-      problems you enjoy working on.
-    </p>
-    <p>
-      Add one line about what you're currently doing or looking for, like
-      internships or full-time roles.
-    </p>
+  <section id="about">
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>B.Tech in Computer Science, Vellore Institute of Technology</h3>
+      <small>2024 to 2028 · CGPA 9.15/10</small>
+    </div>
+    <div class="edu">
+      <h3>Intermediate (12th), FIITJEE Vijayawada</h3>
+      <small>2024 · 89.5%</small>
+    </div>
   </section>
 
-  <section class="skills">
+  <section>
     <h2>Skills</h2>
-    <ul>
-      <li>Python</li>
-      <li>Java</li>
-      <li>C++</li>
-      <li>PyTorch</li>
-      <li>FastAPI</li>
-      <li>SQL</li>
-      <li>Docker</li>
-      <li>Git</li>
-      <li>AWS</li>
-    </ul>
+    <div class="tags">
+      <span>Python</span><span>Java</span><span>C/C++</span><span>SQL</span><span>JavaScript</span>
+      <span>PyTorch</span><span>Scikit-learn</span><span>XGBoost</span><span>Pandas</span><span>NumPy</span>
+      <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Git</span><span>Linux</span>
+    </div>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
     <div class="grid">
       <div class="card">
-        <h3>Project One</h3>
-        <p>Short description of what it does and the problem it solves.</p>
-        <p class="tech">Python · FastAPI · PostgreSQL</p>
-        <a href="#">GitHub</a> &nbsp;|&nbsp; <a href="#">Live Demo</a>
+        <h3>Multi Agent Debate</h3>
+        <p>Multi-agent LLM system where generator, critic, and judge models debate to refine answers. Runs fully on local models via Ollama with SQLite experiment tracking. Improved logic accuracy from 62% to 75%.</p>
+        <p class="tech">Python · Ollama · SQLite · Qwen2.5 · DeepSeek-R1</p>
+        <a href="https://github.com/sumanth-exe">GitHub</a>
       </div>
       <div class="card">
-        <h3>Project Two</h3>
-        <p>Short description of what it does and the problem it solves.</p>
-        <p class="tech">PyTorch · Transformers</p>
-        <a href="#">GitHub</a>
-      </div>
-      <div class="card">
-        <h3>Project Three</h3>
-        <p>Short description of what it does and the problem it solves.</p>
-        <p class="tech">React · Node.js</p>
-        <a href="#">GitHub</a> &nbsp;|&nbsp; <a href="#">Live Demo</a>
+        <h3>A/B Test Analysis Tool</h3>
+        <p>Full-stack platform for frequentist and Bayesian analysis of A/B experiments. Statistical engine built from scratch, validated by 72 Jest tests.</p>
+        <p class="tech">TypeScript · Recharts · Jest · Zod</p>
+        <a href="https://github.com/sumanth-exe">GitHub</a>
       </div>
     </div>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="job">
-      <h3>Software Engineer Intern, Company Name</h3>
-      <p class="meta">May 2025 to Aug 2025 · City</p>
-      <ul>
-        <li>What you built and the result.</li>
-        <li>Another contribution with a number if you have one.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Research Assistant, University Lab</h3>
-      <p class="meta">Jan 2024 to Apr 2024 · City</p>
-      <ul>
-        <li>What you researched or built.</li>
-        <li>Outcome, paper, or tool produced.</li>
-      </ul>
-    </div>
+  <section id="contact" style="text-align:center">
+    <h2 style="display:inline-block">Get In Touch</h2>
+    <p>Open to internships and collaborations in AI/ML and software development.</p>
+    <a class="btn fill" href="mailto:sumanth.sidibomma@gmail.com">Email Me</a>
+    <a class="btn" href="https://linkedin.com/in/sumanth-sidibomma/">LinkedIn</a>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Get In Touch</h2>
-    <p>I'm open to opportunities and collaborations. Feel free to reach out.</p>
-    <a class="btn primary" href="mailto:you@example.com">Say Hello</a>
-    <p style="margin-top: 24px;">
-      <a href="https://github.com/yourusername">GitHub</a> &nbsp;·&nbsp;
-      <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
-    </p>
-  </section>
-
-  <footer>
-    © 2026 Your Name. Built with HTML.
-  </footer>
+  <footer>© 2026 Sumanth Sidibomma</footer>
 
 </body>
 </html>
